@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070f">
+<title>Administração | DZ Anime</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#09070f;color:#fff;font-family:Arial,sans-serif}
+main{max-width:750px;margin:auto}
+h1{color:#bd83ff}
+p{color:#c9c2d3;line-height:1.5}
+.card{background:#171222;border:1px solid #352447;border-radius:15px;padding:17px;margin:16px 0}
+label{display:block;margin:13px 0 6px;color:#e8dafa;font-weight:bold}
+input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #49365f;background:#0e0a16;color:white;font-size:15px}
+textarea{min-height:85px}
+button{border:0;border-radius:9px;padding:13px 16px;background:#8d42d8;color:white;font-weight:bold;font-size:15px;margin:8px 5px 0 0}
+.secondary{background:#332443}
+.green{background:#168b59}
+.red{background:#a83250}
+.small{font-size:13px;color:#aaa}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px}
+.check input{width:auto}
+.check label{margin:0}
+.episode,.season{border:1px solid #49365f;border-radius:12px;padding:13px;margin-top:12px}
+#status{padding:12px;border-radius:9px;background:#251b34;margin-top:12px;display:none}
+a{color:#c18aff}
+</style>
+</head>
+<body>
+<main>
+<h1>💜 DZ Anime</h1>
+<h2>Gerenciador de catálogo</h2>
+<p>Cadastre animes, temporadas e episódios e gere um novo catálogo para publicar no site.</p>
+
+<div class="card">
+<h3>1. Carregar catálogo atual</h3>
+<p class="small">Escolha seu arquivo catalogo.json para manter os animes já cadastrados.</p>
+<input type="file" id="catalogFile" accept=".json,application/json">
+<p id="loadedInfo" class="small">Nenhum catálogo carregado.</p>
+</div>
+
+<div class="card">
+<h3>2. Dados do anime</h3>
+
+<label>Nome do anime</label>
+<input id="titulo" placeholder="Nome do anime">
+
+<label>Descrição</label>
+<textarea id="descricao" placeholder="Descrição do anime"></textarea>
+
+<label>Gêneros (separe por vírgulas)</label>
+<input id="generos" placeholder="Ação, Fantasia, Aventura">
+
+<label>Link da capa</label>
+<input id="capa" placeholder="https://...">
+
+<label>Idiomas</label>
+<input id="idiomas" value="Dublado, Legendado">
+
+<div class="check">
+<input type="checkbox" id="autorizacao">
+<label for="autorizacao">Tenho autorização para publicar esta obra</label>
+</div>
+<p class="small">Marque somente se realmente possui autorização de exibição.</p>
+</div>
+
+<div class="card">
+<h3>3. Temporadas e episódios</h3>
+<div id="seasons"></div>
+<button type="button" class="secondary" onclick="addSeason()">+ Adicionar temporada</button>
+</div>
+
+<div class="card">
+<h3>4. Gerar catálogo</h3>
+<p class="small">O arquivo será preparado para o site DZ Anime.</p>
+<button type="button" class="green" onclick="generateCatalog()">Gerar e baixar catalogo.json</button>
+<button type="button" class="secondary" onclick="copyCatalog()">Copiar JSON</button>
+<textarea id="output" readonly placeholder="O catálogo gerado aparecerá aqui"></textarea>
+<div id="status"></div>
+</div>
+
+<p><a href="./index.html">← Voltar ao DZ Anime</a></p>
+</main>
+
+<script>
+let catalog={catalogo:[]};
+let seasonCount=0;
+
+function showStatus(message){
+ const box=document.getElementById("status");
+ box.style.display="block";
+ box.textContent=message;
+}
+
+document.getElementById("catalogFile").addEventListener("change",async function(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!Array.isArray(data.catalogo))throw new Error();
+  catalog=data;
+  document.getElementById("loadedInfo").textContent=
+   catalog.catalogo.length+" anime(s) carregado(s).";
+  showStatus("Catálogo carregado com sucesso!");
+ }catch(error){
+  showStatus("Arquivo inválido. Escolha o catalogo.json correto.");
+ }
+});
+
+function addSeason(){
+ seasonCount++;
+ const number=seasonCount;
+ const season=document.createElement("div");
+ season.className="season";
+ season.innerHTML=`
+  <h4>Temporada ${number}</h4>
+  <label>Número da temporada</label>
+  <input class="season-number" type="number" min="1" value="${number}">
+  <div class="episodes"></div>
+  <button type="button" class="secondary add-episode">+ Adicionar episódio</button>
+  <button type="button" class="red remove-season">Remover temporada</button>
+ `;
+ season.querySelector(".add-episode").onclick=()=>{
+  addEpisode(season.querySelector(".episodes"));
+ };
+ season.querySelector(".remove-season").onclick=()=>season.remove();
+ document.getElementById("seasons").appendChild(season);
+ addEpisode(season.querySelector(".episodes"));
+}
+
+function addEpisode(container){
+ const ep=document.createElement("div");
+ ep.className="episode";
+ ep.innerHTML=`
+  <h4>Dados do episódio</h4>
+  <label>Número</label>
+  <input class="episode-number" type="number" min="1" value="${container.children.length+1}">
+  <label>Título</label>
+  <input class="episode-title" placeholder="Título do episódio">
+  <label>Link direto do vídeo autorizado</label>
+  <input class="episode-video" placeholder="https://...">
+  <label>Link da legenda WebVTT (opcional)</label>
+  <input class="episode-subtitle" placeholder="https://...">
+  <div class="check">
+   <input type="checkbox" class="episode-available">
+   <label>Episódio disponível</label>
+  </div>
+  <button type="button" class="red remove-episode">Remover episódio</button>
+ `;
+ ep.querySelector(".remove-episode").onclick=()=>ep.remove();
+ container.appendChild(ep);
+}
+
+function generateCatalog(){
+ const titulo=document.getElementById("titulo").value.trim();
+ const descricao=document.getElementById("descricao").value.trim();
+ const generos=document.getElementById("generos").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const capa=document.getElementById("capa").value.trim();
+ const idiomas=document.getElementById("idiomas").value.split(",").map(x=>x.trim()).filter(Boolean);
+ const autorizacao=document.getElementById("autorizacao").checked;
+
+ if(!titulo){showStatus("Digite o nome do anime.");return;}
+ if(!autorizacao){showStatus("Confirme a autorização de publicação.");return;}
+
+ const seasons=[];
+ document.querySelectorAll(".season").forEach(season=>{
+  const numero=Number(season.querySelector(".season-number").value);
+  const episodios=[];
+  season.querySelectorAll(".episode").forEach(ep=>{
+   episodios.push({
+    numero:Number(ep.querySelector(".episode-number").value),
+    titulo:ep.querySelector(".episode-title").value.trim(),
+    videoUrl:ep.querySelector(".episode-video").value.trim(),
+    legendaUrl:ep.querySelector(".episode-subtitle").value.trim(),
+    disponivel:ep.querySelector(".episode-available").checked
+   });
+  });
+  seasons.push({numero,episodios});
+ });
+
+ if(!seasons.length){showStatus("Adicione pelo menos uma temporada.");return;}
+
+ const anime={
+  id:"anime-"+Date.now(),
+  titulo,
+  descricao,
+  generos,
+  capa,
+  status:"publicado",
+  autorizacao:true,
+  idiomas,
+  temporadas:seasons
+ };
+
+ const updated={catalogo:[...catalog.catalogo,anime]};
+ const json=JSON.stringify(updated,null,2);
+ document.getElementById("output").value=json;
+
+ const blob=new Blob([json],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="catalogo.json";
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+ showStatus("Catálogo gerado! Agora substitua o catalogo.json antigo no GitHub.");
+}
+
+async function copyCatalog(){
+ const output=document.getElementById("output");
+ if(!output.value){showStatus("Gere o catálogo primeiro.");return;}
+ try{
+  await navigator.clipboard.writeText(output.value);
+  showStatus("JSON copiado!");
+ }catch(error){
+  output.focus();
+  output.select();
+  showStatus("Selecione e copie o conteúdo da caixa.");
+ }
+}
+
+addSeason();
+</script>
+</body>
+</html>
