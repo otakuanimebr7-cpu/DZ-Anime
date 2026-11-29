@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>DZ Anime | Seu universo anime</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090611;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #100a1c;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #29163f;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: white;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c084fc;
+}
+
+.hero {
+    min-height: 390px;
+    padding: 65px 7%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #10091e 10%, rgba(16,9,30,.85) 50%, transparent),
+    radial-gradient(circle at 80% 45%, #7024b8, #291044 40%, #10091e 75%);
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.tag {
+    color: #d8b4fe;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #c9bed8;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    margin-top: 22px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #a855f7;
+}
+
+.container {
+    padding: 30px 5%;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 450px;
+    background: #191124;
+    border: 1px solid #43265e;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    outline: none;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 18px;
+}
+
+.category {
+    background: #21152e;
+    color: white;
+    border: 1px solid #43265e;
+    padding: 9px 17px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.category.active,
+.category:hover {
+    background: #9333ea;
+}
+
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 17px;
+}
+
+.anime-card {
+    background: #171020;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .2s;
+    border: 1px solid #291a3b;
+}
+
+.anime-card:hover {
+    transform: translateY(-5px);
+    border-color: #9333ea;
+}
+
+.poster {
+    height: 220px;
+    display: flex;
+    align-items: end;
+    padding: 14px;
+    font-size: 19px;
+    font-weight: bold;
+    background: linear-gradient(145deg, #4c1d95, #1e1035 55%, #090611);
+}
+
+.poster.p2 {
+    background: linear-gradient(145deg, #991b1b, #431329, #090611);
+}
+
+.poster.p3 {
+    background: linear-gradient(145deg, #075985, #172554, #090611);
+}
+
+.poster.p4 {
+    background: linear-gradient(145deg, #9d174d, #4a1942, #090611);
+}
+
+.poster.p5 {
+    background: linear-gradient(145deg, #166534, #142b28, #090611);
+}
+
+.poster.p6 {
+    background: linear-gradient(145deg, #92400e, #451a03, #090611);
+}
+
+.anime-info {
+    padding: 12px;
+}
+
+.anime-info h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.anime-info p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.empty {
+    color: #aaa;
+    padding: 30px 0;
+    display: none;
+}
+
+footer {
+    background: #100a1c;
+    border-top: 1px solid #29163f;
+    padding: 30px 5%;
+    text-align: center;
+    color: #9989aa;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+footer strong {
+    color: #b56aff;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #191124;
+    border: 1px solid #63369a;
+    padding: 25px;
+    border-radius: 13px;
+    width: 100%;
+    max-width: 430px;
+}
+
+.modal-content h2 {
+    color: #c084fc;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.close {
+    float: right;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+@media(max-width: 800px) {
+    .catalog {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .poster {
+        height: 180px;
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 320px;
+        padding: 40px 22px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .catalog {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .poster {
+        height: 190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DZ <span>ANIME</span></div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Animes</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="tag">BEM-VINDO AO DZ ANIME</div>
+
+        <h1>Seu universo anime começa aqui.</h1>
+
+        <p>
+            Descubra novas histórias, explore universos incríveis
+            e encontre seus próximos animes favoritos.
+        </p>
+
+        <button class="btn" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+            EXPLORAR CATÁLOGO
+        </button>
+    </div>
+</section>
+
+<main class="container" id="catalogo">
+
+    <h2 class="section-title">Explore nosso catálogo</h2>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="🔍 Pesquisar anime..."
+        oninput="renderCatalog()"
+    >
+
+    <div class="categories">
+        <button class="category active" onclick="filterCategory('Todos',this)">Todos</button>
+        <button class="category" onclick="filterCategory('Ação',this)">Ação</button>
+        <button class="category" onclick="filterCategory('Fantasia',this)">Fantasia</button>
+        <button class="category" onclick="filterCategory('Romance',this)">Romance</button>
+        <button class="category" onclick="filterCategory('Aventura',this)">Aventura</button>
+    </div>
+
+    <div class="catalog" id="catalog"></div>
+
+    <p class="empty" id="empty">Nenhum anime encontrado.</p>
+
+</main>
+
+<section class="container" id="sobre">
+    <h2 class="section-title">Sobre o DZ Anime</h2>
+    <p style="color:#aaa;line-height:1.8">
+        O DZ Anime é um projeto independente criado para reunir
+        animações, histórias e produções em uma plataforma moderna.
+        Nosso objetivo é oferecer uma experiência acessível e
+        respeitar os direitos dos criadores.
+    </p>
+</section>
+
+<footer>
+    <strong>DZ ANIME</strong>
+    <p style="margin-top:10px">Seu universo anime começa aqui.</p>
+    <p style="margin-top:10px">© 2026 DZ Anime - Todos os direitos reservados.</p>
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <p style="margin-top:15px;color:#c084fc">
+            Episódios e vídeos autorizados serão disponibilizados nesta área.
+        </p>
+        <button class="btn" onclick="closeModal()">VOLTAR AO CATÁLOGO</button>
+    </div>
+</div>
+
+<script>
+const animes = [
+    {
+        name: "Sombras do Destino",
+        category: "Ação",
+        episodes: "12 episódios",
+        poster: "p1",
+        description: "Uma aventura de ação em um universo cheio de mistérios."
+    },
+    {
+        name: "Guerreiro da Noite",
+        category: "Aventura",
+        episodes: "24 episódios",
+        poster: "p2",
+        description: "Um guerreiro enfrenta desafios em uma jornada perigosa."
+    },
+    {
+        name: "Mundo Mágico",
+        category: "Fantasia",
+        episodes: "10 episódios",
+        poster: "p3",
+        description: "Uma história fantástica em um mundo desconhecido."
+    },
+    {
+        name: "Corações Unidos",
+        category: "Romance",
+        episodes: "12 episódios",
+        poster: "p4",
+        description: "Uma história sobre encontros, sentimentos e descobertas."
+    },
+    {
+        name: "Reino Verde",
+        category: "Fantasia",
+        episodes: "16 episódios",
+        poster: "p5",
+        description: "Uma aventura em um reino misterioso."
+    },
+    {
+        name: "Lendas Antigas",
+        category: "Aventura",
+        episodes: "20 episódios",
+        poster: "p6",
+        description: "Uma jornada em busca de antigas lendas."
+    }
+];
+
+let currentCategory = "Todos";
+
+function renderCatalog() {
+    const catalog = document.getElementById("catalog");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    catalog.innerHTML = "";
+
+    const filtered = animes.filter(anime => {
+        const matchesSearch = anime.name.toLowerCase().includes(search);
+        const matchesCategory = currentCategory === "Todos" || anime.category === currentCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    document.getElementById("empty").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(anime => {
+        const card = document.createElement("div");
+        card.className = "anime-card";
+
+        const poster = document.createElement("div");
+        poster.className = "poster " + anime.poster;
+        poster.textContent = anime.name;
+
+        const info = document.createElement("div");
+        info.className = "anime-info";
+
+        const title = document.createElement("h3");
+        title.textContent = anime.name;
+
+        const description = document.createElement("p");
+        description.textContent = anime.category + " • " + anime.episodes;
+
+        info.appendChild(title);
+        info.appendChild(description);
+
+        card.appendChild(poster);
+        card.appendChild(info);
+
+        card.onclick = () => openModal(anime);
+
+        catalog.appendChild(card);
+    });
+}
+
+function filterCategory(category, button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".category").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderCatalog();
+}
+
+function openModal(anime) {
+    document.getElementById("modalTitle").textContent = anime.name;
+    document.getElementById("modalDescription").textContent =
+        anime.description + " Categoria: " + anime.category + ". " + anime.episodes + ".";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+renderCatalog();
+</script>
+
+</body>
+      </html>
