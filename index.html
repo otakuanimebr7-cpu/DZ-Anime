@@ -23,9 +23,9 @@ header {
     background: #100a1c;
     padding: 17px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #29163f;
+    align-items: center;
+    border-bottom: 1px solid #34204b;
     position: sticky;
     top: 0;
     z-index: 10;
@@ -34,7 +34,6 @@ header {
 .logo {
     font-size: 25px;
     font-weight: 900;
-    color: white;
 }
 
 .logo span {
@@ -43,7 +42,7 @@ header {
 
 nav {
     display: flex;
-    gap: 20px;
+    gap: 18px;
 }
 
 nav a {
@@ -52,56 +51,49 @@ nav a {
     font-size: 14px;
 }
 
-nav a:hover {
-    color: #c084fc;
-}
-
 .hero {
-    min-height: 390px;
     padding: 65px 7%;
+    min-height: 340px;
     display: flex;
     align-items: center;
     background:
-    linear-gradient(90deg, #10091e 10%, rgba(16,9,30,.85) 50%, transparent),
-    radial-gradient(circle at 80% 45%, #7024b8, #291044 40%, #10091e 75%);
+    linear-gradient(90deg, #10091e, rgba(16,9,30,.75)),
+    radial-gradient(circle at 80%, #7024b8, #10091e 70%);
 }
 
 .hero-content {
-    max-width: 520px;
+    max-width: 550px;
 }
 
 .tag {
     color: #d8b4fe;
-    font-size: 12px;
     letter-spacing: 2px;
+    font-size: 12px;
     font-weight: bold;
 }
 
 .hero h1 {
-    font-size: 42px;
+    font-size: 40px;
     margin: 18px 0;
 }
 
 .hero p {
     color: #c9bed8;
     line-height: 1.7;
-    font-size: 15px;
 }
 
 .btn {
-    display: inline-block;
     background: #9333ea;
-    color: white;
     border: none;
-    padding: 13px 24px;
-    margin-top: 22px;
+    color: white;
+    padding: 13px 20px;
     border-radius: 7px;
     font-weight: bold;
     cursor: pointer;
 }
 
-.btn:hover {
-    background: #a855f7;
+.hero .btn {
+    margin-top: 22px;
 }
 
 .container {
@@ -109,27 +101,27 @@ nav a:hover {
 }
 
 .section-title {
-    font-size: 22px;
+    font-size: 23px;
     margin-bottom: 20px;
 }
 
-.search-box {
+.search {
     width: 100%;
     max-width: 450px;
-    background: #191124;
-    border: 1px solid #43265e;
-    color: white;
     padding: 14px;
+    background: #191124;
+    color: white;
+    border: 1px solid #43265e;
     border-radius: 8px;
-    margin-bottom: 22px;
-    outline: none;
+    margin-bottom: 20px;
 }
 
 .categories {
     display: flex;
     gap: 10px;
     overflow-x: auto;
-    padding-bottom: 18px;
+    margin-bottom: 22px;
+    padding-bottom: 8px;
 }
 
 .category {
@@ -138,12 +130,11 @@ nav a:hover {
     border: 1px solid #43265e;
     padding: 9px 17px;
     border-radius: 20px;
-    cursor: pointer;
     white-space: nowrap;
+    cursor: pointer;
 }
 
-.category.active,
-.category:hover {
+.category.active {
     background: #9333ea;
 }
 
@@ -155,45 +146,45 @@ nav a:hover {
 
 .anime-card {
     background: #171020;
+    border: 1px solid #291a3b;
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
     transition: .2s;
-    border: 1px solid #291a3b;
 }
 
 .anime-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: #9333ea;
 }
 
 .poster {
     height: 220px;
+    padding: 14px;
     display: flex;
     align-items: end;
-    padding: 14px;
     font-size: 19px;
     font-weight: bold;
-    background: linear-gradient(145deg, #4c1d95, #1e1035 55%, #090611);
+    background: linear-gradient(145deg, #4c1d95, #1e1035, #090611);
 }
 
-.poster.p2 {
+.p2 {
     background: linear-gradient(145deg, #991b1b, #431329, #090611);
 }
 
-.poster.p3 {
+.p3 {
     background: linear-gradient(145deg, #075985, #172554, #090611);
 }
 
-.poster.p4 {
+.p4 {
     background: linear-gradient(145deg, #9d174d, #4a1942, #090611);
 }
 
-.poster.p5 {
+.p5 {
     background: linear-gradient(145deg, #166534, #142b28, #090611);
 }
 
-.poster.p6 {
+.p6 {
     background: linear-gradient(145deg, #92400e, #451a03, #090611);
 }
 
@@ -212,62 +203,112 @@ nav a:hover {
 }
 
 .empty {
-    color: #aaa;
-    padding: 30px 0;
     display: none;
-}
-
-footer {
-    background: #100a1c;
-    border-top: 1px solid #29163f;
-    padding: 30px 5%;
-    text-align: center;
-    color: #9989aa;
-    font-size: 13px;
-    margin-top: 40px;
-}
-
-footer strong {
-    color: #b56aff;
+    color: #aaa;
+    padding: 25px 0;
 }
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.9);
+    background: rgba(0,0,0,.93);
     z-index: 20;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 15px;
+    overflow-y: auto;
 }
 
 .modal-content {
     background: #191124;
     border: 1px solid #63369a;
-    padding: 25px;
     border-radius: 13px;
+    padding: 23px;
     width: 100%;
-    max-width: 430px;
-}
-
-.modal-content h2 {
-    color: #c084fc;
-    margin-bottom: 15px;
-}
-
-.modal-content p {
-    color: #ccc;
-    line-height: 1.7;
+    max-width: 520px;
+    margin: auto;
 }
 
 .close {
     float: right;
-    background: none;
     color: white;
+    background: none;
     border: none;
-    font-size: 25px;
+    font-size: 28px;
     cursor: pointer;
+}
+
+.modal h2 {
+    color: #c084fc;
+    margin: 12px 0;
+}
+
+.modal p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.field {
+    margin-top: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d8b4fe;
+    font-size: 14px;
+}
+
+.field select {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: #28183a;
+    border: 1px solid #63369a;
+    border-radius: 7px;
+}
+
+.player {
+    background: #08050d;
+    border: 1px solid #43265e;
+    border-radius: 9px;
+    min-height: 180px;
+    margin-top: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.player video {
+    width: 100%;
+    max-height: 300px;
+}
+
+.player-message {
+    color: #bba8ce;
+    font-size: 14px;
+}
+
+.watch-btn {
+    margin-top: 15px;
+    width: 100%;
+}
+
+footer {
+    background: #100a1c;
+    border-top: 1px solid #29163b;
+    padding: 30px;
+    text-align: center;
+    color: #9989aa;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #b56aff;
 }
 
 @media(max-width: 800px) {
@@ -286,7 +327,7 @@ footer strong {
     }
 
     nav {
-        gap: 12px;
+        gap: 10px;
     }
 
     nav a {
@@ -294,12 +335,12 @@ footer strong {
     }
 
     .hero {
-        min-height: 320px;
-        padding: 40px 22px;
+        min-height: 300px;
+        padding: 35px 22px;
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: 31px;
     }
 
     .container {
@@ -312,7 +353,7 @@ footer strong {
     }
 
     .poster {
-        height: 190px;
+        height: 185px;
     }
 }
 </style>
@@ -332,30 +373,25 @@ footer strong {
 
 <section class="hero" id="inicio">
     <div class="hero-content">
-        <div class="tag">BEM-VINDO AO DZ ANIME</div>
-
-        <h1>Seu universo anime começa aqui.</h1>
-
+        <div class="tag">SEU UNIVERSO ANIME</div>
+        <h1>Milhares de histórias em um só lugar.</h1>
         <p>
-            Descubra novas histórias, explore universos incríveis
-            e encontre seus próximos animes favoritos.
+            Explore histórias incríveis, encontre seus favoritos
+            e escolha como deseja assistir.
         </p>
-
         <button class="btn" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
-            EXPLORAR CATÁLOGO
+            EXPLORAR ANIMES
         </button>
     </div>
 </section>
 
 <main class="container" id="catalogo">
-
-    <h2 class="section-title">Explore nosso catálogo</h2>
+    <h2 class="section-title">Catálogo de animes</h2>
 
     <input
-        type="text"
-        class="search-box"
+        class="search"
         id="search"
-        placeholder="🔍 Pesquisar anime..."
+        placeholder="Pesquisar anime..."
         oninput="renderCatalog()"
     >
 
@@ -368,86 +404,171 @@ footer strong {
     </div>
 
     <div class="catalog" id="catalog"></div>
-
     <p class="empty" id="empty">Nenhum anime encontrado.</p>
-
 </main>
 
 <section class="container" id="sobre">
     <h2 class="section-title">Sobre o DZ Anime</h2>
     <p style="color:#aaa;line-height:1.8">
-        O DZ Anime é um projeto independente criado para reunir
-        animações, histórias e produções em uma plataforma moderna.
-        Nosso objetivo é oferecer uma experiência acessível e
-        respeitar os direitos dos criadores.
+        Uma plataforma independente dedicada ao universo das animações.
+        Os conteúdos serão disponibilizados respeitando os direitos
+        de seus respectivos criadores e titulares.
     </p>
 </section>
 
 <footer>
     <strong>DZ ANIME</strong>
     <p style="margin-top:10px">Seu universo anime começa aqui.</p>
-    <p style="margin-top:10px">© 2026 DZ Anime - Todos os direitos reservados.</p>
+    <p style="margin-top:10px">© 2026 DZ Anime</p>
 </footer>
 
 <div class="modal" id="modal">
     <div class="modal-content">
         <button class="close" onclick="closeModal()">×</button>
+
         <h2 id="modalTitle"></h2>
         <p id="modalDescription"></p>
-        <p style="margin-top:15px;color:#c084fc">
-            Episódios e vídeos autorizados serão disponibilizados nesta área.
-        </p>
-        <button class="btn" onclick="closeModal()">VOLTAR AO CATÁLOGO</button>
+
+        <div class="field">
+            <label for="language">Como deseja assistir?</label>
+            <select id="language" onchange="updateEpisodeOptions()">
+                <option value="dublado">Dublado</option>
+                <option value="legendado">Legendado</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="season">Temporada</label>
+            <select id="season" onchange="updateEpisodeOptions()"></select>
+        </div>
+
+        <div class="field">
+            <label for="episode">Episódio</label>
+            <select id="episode"></select>
+        </div>
+
+        <div class="player" id="player">
+            <p class="player-message">
+                Selecione o idioma, a temporada e o episódio.
+                Os vídeos autorizados serão exibidos aqui.
+            </p>
+        </div>
+
+        <button class="btn watch-btn" onclick="watchEpisode()">
+            ASSISTIR EPISÓDIO
+        </button>
     </div>
 </div>
 
 <script>
+// CATÁLOGO DEMONSTRATIVO.
+// Substitua os exemplos por obras que você tenha autorização
+// para disponibilizar. Adicione os links autorizados dos vídeos
+// no campo video de cada episódio.
+
 const animes = [
     {
         name: "Sombras do Destino",
         category: "Ação",
-        episodes: "12 episódios",
         poster: "p1",
-        description: "Uma aventura de ação em um universo cheio de mistérios."
+        description: "Uma aventura de ação em um universo cheio de mistérios.",
+        seasons: {
+            "Temporada 1": {
+                dublado: [
+                    {name:"Episódio 1", video:""},
+                    {name:"Episódio 2", video:""}
+                ],
+                legendado: [
+                    {name:"Episódio 1", video:""},
+                    {name:"Episódio 2", video:""}
+                ]
+            }
+        }
     },
     {
         name: "Guerreiro da Noite",
         category: "Aventura",
-        episodes: "24 episódios",
         poster: "p2",
-        description: "Um guerreiro enfrenta desafios em uma jornada perigosa."
+        description: "Um guerreiro enfrenta desafios em uma jornada perigosa.",
+        seasons: {
+            "Temporada 1": {
+                dublado: [
+                    {name:"Episódio 1", video:""}
+                ],
+                legendado: [
+                    {name:"Episódio 1", video:""}
+                ]
+            }
+        }
     },
     {
         name: "Mundo Mágico",
         category: "Fantasia",
-        episodes: "10 episódios",
         poster: "p3",
-        description: "Uma história fantástica em um mundo desconhecido."
+        description: "Uma história fantástica em um mundo desconhecido.",
+        seasons: {
+            "Temporada 1": {
+                dublado: [
+                    {name:"Episódio 1", video:""}
+                ],
+                legendado: [
+                    {name:"Episódio 1", video:""}
+                ]
+            }
+        }
     },
     {
         name: "Corações Unidos",
         category: "Romance",
-        episodes: "12 episódios",
         poster: "p4",
-        description: "Uma história sobre encontros, sentimentos e descobertas."
+        description: "Uma história sobre encontros, sentimentos e descobertas.",
+        seasons: {
+            "Temporada 1": {
+                dublado: [
+                    {name:"Episódio 1", video:""}
+                ],
+                legendado: [
+                    {name:"Episódio 1", video:""}
+                ]
+            }
+        }
     },
     {
         name: "Reino Verde",
         category: "Fantasia",
-        episodes: "16 episódios",
         poster: "p5",
-        description: "Uma aventura em um reino misterioso."
+        description: "Uma aventura em um reino misterioso.",
+        seasons: {
+            "Temporada 1": {
+                dublado: [
+                    {name:"Episódio 1", video:""}
+                ],
+                legendado: [
+                    {name:"Episódio 1", video:""}
+                ]
+            }
+        }
     },
     {
         name: "Lendas Antigas",
         category: "Aventura",
-        episodes: "20 episódios",
         poster: "p6",
-        description: "Uma jornada em busca de antigas lendas."
+        description: "Uma jornada em busca de antigas lendas.",
+        seasons: {
+            "Temporada 1": {
+                dublado: [
+                    {name:"Episódio 1", video:""}
+                ],
+                legendado: [
+                    {name:"Episódio 1", video:""}
+                ]
+            }
+        }
     }
 ];
 
 let currentCategory = "Todos";
+let selectedAnime = null;
 
 function renderCatalog() {
     const catalog = document.getElementById("catalog");
@@ -456,10 +577,12 @@ function renderCatalog() {
     catalog.innerHTML = "";
 
     const filtered = animes.filter(anime => {
-        const matchesSearch = anime.name.toLowerCase().includes(search);
-        const matchesCategory = currentCategory === "Todos" || anime.category === currentCategory;
+        const matchesName = anime.name.toLowerCase().includes(search);
+        const matchesCategory =
+            currentCategory === "Todos" ||
+            anime.category === currentCategory;
 
-        return matchesSearch && matchesCategory;
+        return matchesName && matchesCategory;
     });
 
     document.getElementById("empty").style.display =
@@ -479,16 +602,16 @@ function renderCatalog() {
         const title = document.createElement("h3");
         title.textContent = anime.name;
 
-        const description = document.createElement("p");
-        description.textContent = anime.category + " • " + anime.episodes;
+        const category = document.createElement("p");
+        category.textContent = anime.category;
 
         info.appendChild(title);
-        info.appendChild(description);
+        info.appendChild(category);
 
         card.appendChild(poster);
         card.appendChild(info);
 
-        card.onclick = () => openModal(anime);
+        card.onclick = () => openAnime(anime);
 
         catalog.appendChild(card);
     });
@@ -502,24 +625,105 @@ function filterCategory(category, button) {
     });
 
     button.classList.add("active");
-
     renderCatalog();
 }
 
-function openModal(anime) {
+function openAnime(anime) {
+    selectedAnime = anime;
+
     document.getElementById("modalTitle").textContent = anime.name;
     document.getElementById("modalDescription").textContent =
-        anime.description + " Categoria: " + anime.category + ". " + anime.episodes + ".";
+        anime.description;
+
+    const seasonSelect = document.getElementById("season");
+    seasonSelect.innerHTML = "";
+
+    Object.keys(anime.seasons).forEach(season => {
+        const option = document.createElement("option");
+        option.value = season;
+        option.textContent = season;
+        seasonSelect.appendChild(option);
+    });
+
+    document.getElementById("language").value = "dublado";
+
+    updateEpisodeOptions();
 
     document.getElementById("modal").style.display = "flex";
 }
 
+function updateEpisodeOptions() {
+    if (!selectedAnime) return;
+
+    const language = document.getElementById("language").value;
+    const season = document.getElementById("season").value;
+
+    const episodes =
+        selectedAnime.seasons[season][language] || [];
+
+    const episodeSelect = document.getElementById("episode");
+    episodeSelect.innerHTML = "";
+
+    episodes.forEach((episode, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = episode.name;
+        episodeSelect.appendChild(option);
+    });
+
+    document.getElementById("player").innerHTML =
+        '<p class="player-message">Selecione um episódio e toque em ASSISTIR EPISÓDIO.</p>';
+}
+
+function watchEpisode() {
+    if (!selectedAnime) return;
+
+    const language = document.getElementById("language").value;
+    const season = document.getElementById("season").value;
+    const episodeIndex = Number(document.getElementById("episode").value);
+
+    const episodes =
+        selectedAnime.seasons[season][language] || [];
+
+    const episode = episodes[episodeIndex];
+
+    if (!episode) {
+        alert("Nenhum episódio selecionado.");
+        return;
+    }
+
+    const player = document.getElementById("player");
+
+    if (!episode.video) {
+        player.innerHTML =
+            '<p class="player-message">Este episódio ainda não possui vídeo cadastrado. O link autorizado será adicionado aqui.</p>';
+        return;
+    }
+
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.src = episode.video;
+
+    video.onerror = () => {
+        player.innerHTML =
+            '<p class="player-message">Não foi possível reproduzir este vídeo. Confira o endereço e o formato do arquivo.</p>';
+    };
+
+    player.innerHTML = "";
+    player.appendChild(video);
+
+    video.play().catch(() => {});
+}
+
 function closeModal() {
     document.getElementById("modal").style.display = "none";
+    document.getElementById("player").innerHTML =
+        '<p class="player-message">Selecione o idioma, a temporada e o episódio.</p>';
 }
 
 renderCatalog();
 </script>
 
 </body>
-      </html>
+</html>
