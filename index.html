@@ -18,13 +18,9 @@
   --muted:#aaa1ba;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   margin:0;
@@ -54,9 +50,7 @@ header {
   text-decoration:none;
 }
 
-.logo span {
-  color:var(--purple);
-}
+.logo span { color:var(--purple); }
 
 nav {
   display:flex;
@@ -71,9 +65,7 @@ nav a {
   font-size:14px;
 }
 
-nav a:hover {
-  color:var(--light);
-}
+nav a:hover { color:var(--light); }
 
 .instagram-link {
   color:#e8b8ff;
@@ -88,9 +80,7 @@ nav a:hover {
   align-items:center;
 }
 
-.hero-content {
-  max-width:650px;
-}
+.hero-content { max-width:650px; }
 
 .tag {
   color:var(--light);
@@ -133,9 +123,7 @@ h1 {
   border:1px solid #6844a0;
 }
 
-section {
-  padding:35px 5%;
-}
+section { padding:35px 5%; }
 
 .section-title {
   font-size:25px;
@@ -177,9 +165,7 @@ section {
 }
 
 .feature-main p,
-.feature-small p {
-  color:#d4c8e6;
-}
+.feature-small p { color:#d4c8e6; }
 
 .search-area {
   display:flex;
@@ -188,9 +174,7 @@ section {
   margin-bottom:20px;
 }
 
-input,
-select,
-textarea {
+input, select, textarea {
   background:#171121;
   color:white;
   border:1px solid #46345e;
@@ -220,8 +204,7 @@ textarea {
   cursor:pointer;
 }
 
-.filter.active,
-.filter:hover {
+.filter.active, .filter:hover {
   background:var(--purple);
   color:white;
 }
@@ -256,31 +239,16 @@ textarea {
   font-size:23px;
   font-weight:900;
   background:linear-gradient(145deg,#4c1d95,#171020);
+  overflow:hidden;
 }
 
-.poster.pink {
-  background:linear-gradient(145deg,#9d174d,#251027);
+.poster img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
-.poster.blue {
-  background:linear-gradient(145deg,#164e8a,#101426);
-}
-
-.poster.green {
-  background:linear-gradient(145deg,#166534,#101c19);
-}
-
-.poster.orange {
-  background:linear-gradient(145deg,#9a3412,#24120e);
-}
-
-.poster.gold {
-  background:linear-gradient(145deg,#854d0e,#21170c);
-}
-
-.card-info {
-  padding:12px;
-}
+.card-info { padding:12px; }
 
 .card-info h3 {
   font-size:15px;
@@ -333,6 +301,35 @@ textarea {
 .notice {
   font-size:12px;
   color:var(--muted);
+  margin-top:15px;
+}
+
+.premium-card {
+  background:linear-gradient(135deg,#32135d,#171020);
+  border:1px solid #8b5cf6;
+  border-radius:17px;
+  padding:28px;
+}
+
+.premium-price {
+  font-size:38px;
+  font-weight:900;
+  color:#d7baff;
+  margin:15px 0;
+}
+
+.premium-card li {
+  color:#e0d6ed;
+  margin:12px 0;
+}
+
+.ad-space {
+  border:1px dashed #8054b6;
+  background:#130d1d;
+  border-radius:13px;
+  padding:25px;
+  text-align:center;
+  color:#c9bfd7;
   margin-top:15px;
 }
 
@@ -397,6 +394,8 @@ footer a {
   max-height:360px;
 }
 
+.player video[hidden] { display:none; }
+
 .controls {
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -414,37 +413,31 @@ footer a {
   margin-top:6px;
 }
 
+.loading-message {
+  color:var(--light);
+  padding:20px 0;
+}
+
 @media(max-width:650px) {
   header {
     align-items:flex-start;
     flex-direction:column;
   }
 
-  nav {
-    gap:12px;
-  }
+  nav { gap:12px; }
 
   .hero {
     padding:55px 6%;
     min-height:340px;
   }
 
-  .featured {
-    grid-template-columns:1fr;
-  }
+  .featured { grid-template-columns:1fr; }
 
-  .feature-main,
-  .feature-small {
-    min-height:180px;
-  }
+  .feature-main, .feature-small { min-height:180px; }
 
-  section {
-    padding:28px 5%;
-  }
+  section { padding:28px 5%; }
 
-  .poster {
-    height:165px;
-  }
+  .poster { height:165px; }
 }
 </style>
 </head>
@@ -457,13 +450,13 @@ footer a {
   <nav>
     <a href="#inicio">Início</a>
     <a href="#catalogo">Catálogo</a>
+    <a href="#premium">Premium</a>
+    <a href="#anuncie">Anuncie</a>
     <a href="#independentes">Criadores</a>
     <a href="#pedidos">Pedir anime</a>
     <a class="instagram-link"
        href="https://www.instagram.com/dzanime.oficial/"
-       target="_blank" rel="noopener noreferrer">
-      Instagram
-    </a>
+       target="_blank" rel="noopener noreferrer">Instagram</a>
   </nav>
 </header>
 
@@ -472,18 +465,13 @@ footer a {
 <section class="hero" id="inicio">
   <div class="hero-content">
     <div class="tag">SEU UNIVERSO DE ANIMES</div>
-
     <h1>Entre em um novo mundo.</h1>
-
     <p>
       Descubra histórias, aventuras e novos talentos.
       Explore o catálogo do DZ Anime e encontre sua
       próxima história favorita.
     </p>
-
-    <a class="button" href="#catalogo">
-      Explorar catálogo
-    </a>
+    <a class="button" href="#catalogo">Explorar catálogo</a>
   </div>
 </section>
 
@@ -491,14 +479,14 @@ footer a {
   <h2 class="section-title">Em destaque</h2>
 
   <div class="featured">
-
     <div class="feature-main">
       <span class="tag">DESTAQUE DZ</span>
-      <h3>Sombras do Destino</h3>
-      <p>Uma aventura em um universo cheio de mistérios.</p>
-
-      <button class="button" onclick="openAnime(0)">
-        Conhecer anime
+      <h3 id="featuredTitle">Descubra novos animes</h3>
+      <p id="featuredDescription">
+        Uma aventura espera por você.
+      </p>
+      <button class="button" id="featuredButton" type="button">
+        Explorar catálogo
       </button>
     </div>
 
@@ -506,61 +494,107 @@ footer a {
       <span class="tag">NOVOS UNIVERSOS</span>
       <h3>Descubra novas histórias</h3>
       <p>Conheça projetos e criações independentes.</p>
-
       <a class="button secondary" href="#independentes">
         Ver seção
       </a>
     </div>
-
   </div>
 </section>
 
 <section id="catalogo">
   <h2 class="section-title">Catálogo de animes</h2>
-
   <p class="section-subtitle">
     Encontre uma história para assistir.
   </p>
 
   <div class="search-area">
-    <input
-      id="search"
-      type="search"
-      placeholder="Buscar anime..."
-      oninput="renderAnimes()">
+    <input id="search" type="search"
+      placeholder="Buscar anime...">
   </div>
 
   <div class="filters" id="filters">
-    <button class="filter active"
-      onclick="setCategory('Todos',this)">Todos</button>
-
-    <button class="filter"
-      onclick="setCategory('Ação',this)">Ação</button>
-
-    <button class="filter"
-      onclick="setCategory('Aventura',this)">Aventura</button>
-
-    <button class="filter"
-      onclick="setCategory('Fantasia',this)">Fantasia</button>
-
-    <button class="filter"
-      onclick="setCategory('Romance',this)">Romance</button>
-
-    <button class="filter"
-      onclick="setCategory('Drama',this)">Drama</button>
+    <button class="filter active" data-category="Todos">Todos</button>
+    <button class="filter" data-category="Ação">Ação</button>
+    <button class="filter" data-category="Aventura">Aventura</button>
+    <button class="filter" data-category="Fantasia">Fantasia</button>
+    <button class="filter" data-category="Romance">Romance</button>
+    <button class="filter" data-category="Drama">Drama</button>
   </div>
 
+  <p id="catalogMessage" class="loading-message">
+    Carregando catálogo...
+  </p>
   <div class="grid" id="animeGrid"></div>
+</section>
+
+<section id="premium">
+  <div class="premium-card">
+    <span class="tag">UMA EXPERIÊNCIA ESPECIAL</span>
+    <h2 class="section-title">DZ Anime Premium</h2>
+    <p>
+      Navegue pelo DZ Anime sem anúncios comerciais
+      com uma assinatura mensal.
+    </p>
+
+    <div class="premium-price">R$ 7,00 <small style="font-size:15px">/ mês</small></div>
+
+    <ul>
+      <li>Navegação sem anúncios comerciais do DZ Anime.</li>
+      <li>Experiência mais limpa.</li>
+      <li>Acesso ao catálogo autorizado disponível.</li>
+    </ul>
+
+    <a class="button"
+       href="https://www.instagram.com/dzanime.oficial/"
+       target="_blank" rel="noopener noreferrer">
+      Tenho interesse no Premium
+    </a>
+
+    <p class="notice">
+      Assinatura em preparação. O pagamento e a renovação
+      ainda não estão ativos.
+    </p>
+  </div>
+</section>
+
+<section id="anuncie">
+  <div class="independent">
+    <span class="tag">DIVULGUE SUA MARCA</span>
+    <h2 class="section-title">Anuncie no DZ Anime</h2>
+
+    <p>
+      Tem uma loja, marca, evento ou produto relacionado
+      ao universo geek e otaku? Divulgue para o público
+      do DZ Anime.
+    </p>
+
+    <div class="ad-space">
+      <strong>ESPAÇO PUBLICITÁRIO</strong>
+      <p>Este espaço poderá receber banners de anunciantes.</p>
+    </div>
+
+    <p>
+      Entre em contato para consultar os espaços disponíveis
+      e solicitar uma proposta de divulgação.
+    </p>
+
+    <a class="button"
+       href="https://www.instagram.com/dzanime.oficial/"
+       target="_blank" rel="noopener noreferrer">
+      Quero anunciar
+    </a>
+
+    <p class="notice">
+      Os anúncios serão publicados após análise e aprovação.
+    </p>
+  </div>
 </section>
 
 <section id="independentes">
   <div class="independent">
-
     <span class="tag">ESPAÇO PARA CRIADORES</span>
 
-    <h2 class="section-title">
-      Você é um novo criador?
-    </h2>
+    <h2 class="section-title">Você é um novo criador?</h2>
 
     <p>
       Você acabou de criar seu próprio anime?
@@ -576,8 +610,7 @@ footer a {
 
     <a class="button"
        href="https://www.instagram.com/dzanime.oficial/"
-       target="_blank"
-       rel="noopener noreferrer">
+       target="_blank" rel="noopener noreferrer">
       Divulgar meu trabalho
     </a>
 
@@ -587,18 +620,14 @@ footer a {
       A publicação dependerá da análise do projeto e da
       autorização do responsável pelos direitos da obra.
     </div>
-
   </div>
 </section>
 
 <section id="pedidos">
   <div class="independent">
-
     <span class="tag">PEDIDOS DE ANIME</span>
 
-    <h2 class="section-title">
-      Quer pedir um anime?
-    </h2>
+    <h2 class="section-title">Quer pedir um anime?</h2>
 
     <p>
       Não encontrou o anime que procura?
@@ -608,13 +637,11 @@ footer a {
 
     <a class="button"
        href="https://www.instagram.com/dzanime.oficial/"
-       target="_blank"
-       rel="noopener noreferrer">
+       target="_blank" rel="noopener noreferrer">
       Pedir um anime
     </a>
 
     <span class="instagram-name">@dzanime.oficial</span>
-
   </div>
 </section>
 
@@ -623,388 +650,387 @@ footer a {
 <footer>
   <strong>DZ ANIME</strong><br>
   Um espaço para histórias e novos talentos.<br>
-
   Instagram oficial:
   <a href="https://www.instagram.com/dzanime.oficial/"
      target="_blank" rel="noopener noreferrer">
     @dzanime.oficial
   </a>
-
   <br>
   © 2026 DZ Anime. Todos os direitos reservados.
 </footer>
 
 <div class="modal" id="animeModal">
   <div class="modal-box">
-
-    <button class="close" onclick="closeAnime()">×</button>
+    <button class="close" id="closeModal" type="button">×</button>
 
     <div class="tag">DZ ANIME</div>
-
     <h2 id="modalTitle"></h2>
-
     <p id="modalDescription"></p>
 
     <div class="controls">
-
       <label>
         Idioma
-        <select id="language" onchange="updateEpisodes()">
-          <option value="dublado">Dublado</option>
-          <option value="legendado">Legendado</option>
-        </select>
+        <select id="language"></select>
       </label>
 
       <label>
         Temporada
-        <select id="season" onchange="updateEpisodes()"></select>
+        <select id="season"></select>
       </label>
 
       <label style="grid-column:1/-1">
         Episódio
-        <select id="episode" onchange="playEpisode()"></select>
+        <select id="episode"></select>
       </label>
-
     </div>
 
     <div class="player">
-
-      <video id="videoPlayer" controls playsinline>
+      <video id="videoPlayer" controls playsinline hidden>
         Seu navegador não suporta vídeo.
       </video>
-
       <p id="playerMessage" style="padding:12px;text-align:center">
-        Selecione um episódio. O vídeo será disponibilizado
-        quando houver conteúdo autorizado.
+        Selecione um episódio.
       </p>
-
     </div>
-
   </div>
 </div>
 
 <script>
+"use strict";
 
-const animes = [
+const INSTAGRAM = "https://www.instagram.com/dzanime.oficial/";
 
-  {
-    name:"Sombras do Destino",
-    category:"Ação",
-    style:"",
-    description:"Uma aventura de ação em um universo cheio de mistérios.",
+let animes = [];
+let currentCategory = "Todos";
+let selectedAnime = null;
 
-    seasons:{
-      "Temporada 1":{
-        dublado:[
-          {name:"Episódio 1",video:""},
-          {name:"Episódio 2",video:""}
-        ],
-        legendado:[
-          {name:"Episódio 1",video:""},
-          {name:"Episódio 2",video:""}
-        ]
-      }
-    }
-  },
+const grid = document.getElementById("animeGrid");
+const searchInput = document.getElementById("search");
+const catalogMessage = document.getElementById("catalogMessage");
+const modal = document.getElementById("animeModal");
+const languageSelect = document.getElementById("language");
+const seasonSelect = document.getElementById("season");
+const episodeSelect = document.getElementById("episode");
+const videoPlayer = document.getElementById("videoPlayer");
+const playerMessage = document.getElementById("playerMessage");
 
-  {
-    name:"Guerreiro da Noite",
-    category:"Aventura",
-    style:"blue",
-    description:"Um jovem guerreiro enfrenta desafios em uma jornada inesperada.",
+function safeText(value) {
+  return String(value || "");
+}
 
-    seasons:{
-      "Temporada 1":{
-        dublado:[
-          {name:"Episódio 1",video:""},
-          {name:"Episódio 2",video:""}
-        ],
-        legendado:[
-          {name:"Episódio 1",video:""}
-        ]
-      }
-    }
-  },
+function getAnimeName(anime) {
+  return safeText(anime.titulo || anime.name || "Anime sem título");
+}
 
-  {
-    name:"Mundo Mágico",
-    category:"Fantasia",
-    style:"green",
-    description:"Um mundo de magia, criaturas e descobertas extraordinárias.",
+function getAnimeDescription(anime) {
+  return safeText(anime.descricao || anime.description || "");
+}
 
-    seasons:{
-      "Temporada 1":{
-        dublado:[
-          {name:"Episódio 1",video:""}
-        ],
-        legendado:[
-          {name:"Episódio 1",video:""}
-        ]
-      }
-    }
-  },
+function getAnimeGenres(anime) {
+  if (Array.isArray(anime.generos)) return anime.generos;
+  if (Array.isArray(anime.genero)) return anime.genero;
+  if (anime.category) return [anime.category];
+  return [];
+}
 
-  {
-    name:"Corações Unidos",
-    category:"Romance",
-    style:"pink",
-    description:"Uma história sobre encontros, sentimentos e escolhas.",
+function getSeasons(anime) {
+  return Array.isArray(anime.temporadas) ? anime.temporadas : [];
+}
 
-    seasons:{
-      "Temporada 1":{
-        dublado:[
-          {name:"Episódio 1",video:""}
-        ],
-        legendado:[
-          {name:"Episódio 1",video:""}
-        ]
-      }
-    }
-  },
+function renderAnimes() {
+  const search = searchInput.value.trim().toLowerCase();
 
-  {
-    name:"Reino Verde",
-    category:"Drama",
-    style:"green",
-    description:"Uma jornada de esperança em um reino cheio de desafios.",
+  const filtered = animes.filter(anime => {
+    const name = getAnimeName(anime).toLowerCase();
+    const description = getAnimeDescription(anime).toLowerCase();
+    const genres = getAnimeGenres(anime);
 
-    seasons:{
-      "Temporada 1":{
-        dublado:[
-          {name:"Episódio 1",video:""}
-        ],
-        legendado:[
-          {name:"Episódio 1",video:""}
-        ]
-      }
-    }
-  },
+    const matchesSearch =
+      name.includes(search) || description.includes(search);
 
-  {
-    name:"Lendas Antigas",
-    category:"Aventura",
-    style:"gold",
-    description:"Lendas esquecidas voltam a mudar o destino de um povo.",
+    const matchesCategory =
+      currentCategory === "Todos" ||
+      genres.some(genre =>
+        safeText(genre).toLowerCase() === currentCategory.toLowerCase()
+      );
 
-    seasons:{
-      "Temporada 1":{
-        dublado:[
-          {name:"Episódio 1",video:""}
-        ],
-        legendado:[
-          {name:"Episódio 1",video:""}
-        ]
-      }
-    }
-  }
+    return matchesSearch && matchesCategory;
+  });
 
-];
+  grid.innerHTML = "";
 
-let currentCategory="Todos";
-let selectedAnime=0;
-
-function renderAnimes(){
-
-  const search=document
-    .getElementById("search")
-    .value.toLowerCase();
-
-  const grid=document.getElementById("animeGrid");
-
-  const filtered=animes
-    .map((a,i)=>({...a,index:i}))
-    .filter(a=>
-      (currentCategory==="Todos" ||
-       a.category===currentCategory) &&
-      a.name.toLowerCase().includes(search)
-    );
-
-  grid.innerHTML="";
-
-  if(!filtered.length){
-    grid.innerHTML="<p>Nenhum anime encontrado.</p>";
+  if (!filtered.length) {
+    catalogMessage.textContent = animes.length
+      ? "Nenhum anime encontrado com essa busca."
+      : "Nenhum anime cadastrado no catálogo.";
+    catalogMessage.style.display = "block";
     return;
   }
 
-  filtered.forEach(a=>{
+  catalogMessage.style.display = "none";
 
-    const card=document.createElement("article");
-    card.className="anime-card";
+  filtered.forEach(anime => {
+    const card = document.createElement("article");
+    card.className = "anime-card";
 
-    const poster=document.createElement("div");
-    poster.className="poster "+a.style;
-    poster.textContent=a.name;
+    const poster = document.createElement("div");
+    poster.className = "poster";
 
-    const info=document.createElement("div");
-    info.className="card-info";
+    if (anime.capa) {
+      const image = document.createElement("img");
+      image.src = anime.capa;
+      image.alt = getAnimeName(anime);
+      image.loading = "lazy";
+      poster.appendChild(image);
+    } else {
+      poster.textContent = getAnimeName(anime);
+    }
 
-    const title=document.createElement("h3");
-    title.textContent=a.name;
+    const info = document.createElement("div");
+    info.className = "card-info";
 
-    const category=document.createElement("p");
-    category.textContent=a.category;
+    const title = document.createElement("h3");
+    title.textContent = getAnimeName(anime);
 
-    info.appendChild(title);
-    info.appendChild(category);
+    const category = document.createElement("p");
+    category.textContent = getAnimeGenres(anime).join(" • ") || "Anime";
 
-    card.appendChild(poster);
-    card.appendChild(info);
+    info.append(title, category);
+    card.append(poster, info);
 
-    card.onclick=()=>openAnime(a.index);
-
+    card.addEventListener("click", () => openAnime(anime));
     grid.appendChild(card);
-
   });
-
 }
 
-function setCategory(category,button){
-
-  currentCategory=category;
-
-  document
-    .querySelectorAll(".filter")
-    .forEach(b=>b.classList.remove("active"));
-
-  button.classList.add("active");
-
-  renderAnimes();
-
+function stopPlayer(message) {
+  videoPlayer.pause();
+  videoPlayer.removeAttribute("src");
+  videoPlayer.querySelectorAll("track").forEach(track => track.remove());
+  videoPlayer.load();
+  videoPlayer.hidden = true;
+  playerMessage.style.display = "block";
+  playerMessage.textContent = message;
 }
 
-function openAnime(index){
+function openAnime(anime) {
+  selectedAnime = anime;
 
-  selectedAnime=index;
+  document.getElementById("modalTitle").textContent = getAnimeName(anime);
+  document.getElementById("modalDescription").textContent =
+    getAnimeDescription(anime);
 
-  const anime=animes[index];
+  const languages = Array.isArray(anime.idiomas) && anime.idiomas.length
+    ? anime.idiomas
+    : ["Dublado", "Legendado"];
 
-  document.getElementById("modalTitle").textContent=anime.name;
+  languageSelect.innerHTML = "";
 
-  document.getElementById("modalDescription").textContent=anime.description;
-
-  const season=document.getElementById("season");
-
-  season.innerHTML="";
-
-  Object.keys(anime.seasons).forEach(name=>{
-
-    const option=document.createElement("option");
-
-    option.value=name;
-    option.textContent=name;
-
-    season.appendChild(option);
-
+  languages.forEach(language => {
+    const option = document.createElement("option");
+    option.value = language;
+    option.textContent = language;
+    languageSelect.appendChild(option);
   });
 
-  document.getElementById("language").value="dublado";
+  const seasons = getSeasons(anime);
+  seasonSelect.innerHTML = "";
+
+  seasons.forEach((season, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = "Temporada " + (season.numero || index + 1);
+    seasonSelect.appendChild(option);
+  });
+
+  if (!seasons.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Temporadas indisponíveis";
+    seasonSelect.appendChild(option);
+  }
 
   updateEpisodes();
 
-  document.getElementById("animeModal").style.display="block";
-
-  document.body.style.overflow="hidden";
-
+  modal.style.display = "block";
+  document.body.style.overflow = "hidden";
 }
 
-function updateEpisodes(){
+function updateEpisodes() {
+  stopPlayer("Selecione um episódio para verificar a disponibilidade.");
 
-  const anime=animes[selectedAnime];
+  const seasons = getSeasons(selectedAnime);
+  const season = seasons[Number(seasonSelect.value)];
 
-  const seasonName=document.getElementById("season").value;
+  episodeSelect.innerHTML = "";
 
-  const language=document.getElementById("language").value;
+  const episodes = season && Array.isArray(season.episodios)
+    ? season.episodios
+    : [];
 
-  const episodes=anime.seasons[seasonName][language]||[];
-
-  const select=document.getElementById("episode");
-
-  select.innerHTML="";
-
-  episodes.forEach((ep,index)=>{
-
-    const option=document.createElement("option");
-
-    option.value=index;
-    option.textContent=ep.name;
-
-    select.appendChild(option);
-
-  });
-
-  playEpisode();
-
-}
-
-function playEpisode(){
-
-  const anime=animes[selectedAnime];
-
-  const seasonName=document.getElementById("season").value;
-
-  const language=document.getElementById("language").value;
-
-  const episodes=anime.seasons[seasonName][language]||[];
-
-  const index=Number(document.getElementById("episode").value);
-
-  const ep=episodes[index];
-
-  const player=document.getElementById("videoPlayer");
-
-  const message=document.getElementById("playerMessage");
-
-  player.pause();
-
-  player.removeAttribute("src");
-
-  player.load();
-
-  if(ep && ep.video){
-
-    player.src=ep.video;
-
-    player.style.display="block";
-
-    message.style.display="none";
-
-  }else{
-
-    player.style.display="none";
-
-    message.style.display="block";
-
-    message.textContent=
-      "Este episódio ainda não tem vídeo cadastrado. Adicionaremos conteúdo autorizado em breve.";
-
+  if (!episodes.length) {
+    const option = document.createElement("option");
+    option.textContent = "Nenhum episódio cadastrado";
+    option.value = "";
+    episodeSelect.appendChild(option);
+    return;
   }
 
+  episodes.forEach((episode, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent =
+      "Episódio " + (episode.numero || index + 1) +
+      (episode.titulo ? " — " + episode.titulo : "");
+    episodeSelect.appendChild(option);
+  });
 }
 
-function closeAnime(){
+function playEpisode() {
+  if (!selectedAnime) return;
 
-  const player=document.getElementById("videoPlayer");
+  const seasons = getSeasons(selectedAnime);
+  const season = seasons[Number(seasonSelect.value)];
 
-  player.pause();
+  const episodes = season && Array.isArray(season.episodios)
+    ? season.episodios
+    : [];
 
-  document.getElementById("animeModal").style.display="none";
+  const episode = episodes[Number(episodeSelect.value)];
 
-  document.body.style.overflow="";
+  if (!episode) {
+    stopPlayer("Nenhum episódio selecionado.");
+    return;
+  }
 
-}
+  const authorized = selectedAnime.autorizacao === true;
+  const available = episode.disponivel === true;
+  const videoUrl = safeText(episode.videoUrl);
 
-document
-  .getElementById("animeModal")
-  .addEventListener("click",function(event){
+  if (!authorized || !available || !videoUrl) {
+    stopPlayer(
+      "Este episódio ainda não está disponível. " +
+      "Adicionaremos vídeos autorizados em breve."
+    );
+    return;
+  }
 
-    if(event.target===this){
-      closeAnime();
+  try {
+    const parsedUrl = new URL(videoUrl);
+
+    if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+      throw new Error("Endereço de vídeo inválido.");
     }
 
+    videoPlayer.src = parsedUrl.href;
+
+    if (episode.legendaUrl) {
+      const trackUrl = new URL(episode.legendaUrl);
+
+      if (trackUrl.protocol === "https:" || trackUrl.protocol === "http:") {
+        const track = document.createElement("track");
+        track.kind = "subtitles";
+        track.src = trackUrl.href;
+        track.srclang = "pt";
+        track.label = "Português";
+        track.default = true;
+        videoPlayer.appendChild(track);
+      }
+    }
+
+    videoPlayer.hidden = false;
+    playerMessage.style.display = "none";
+    videoPlayer.load();
+
+    videoPlayer.play().catch(() => {
+      playerMessage.style.display = "block";
+      playerMessage.textContent =
+        "Vídeo carregado. Toque em reproduzir para assistir.";
+    });
+
+  } catch (error) {
+    stopPlayer("Não foi possível carregar o endereço deste vídeo.");
+  }
+}
+
+function closeAnime() {
+  stopPlayer("Selecione um episódio.");
+  modal.style.display = "none";
+  document.body.style.overflow = "";
+  selectedAnime = null;
+}
+
+async function loadCatalog() {
+  try {
+    const response = await fetch("./catalogo.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Falha ao carregar catálogo.");
+    }
+
+    const data = await response.json();
+
+    if (!data || !Array.isArray(data.catalogo)) {
+      throw new Error("Formato do catálogo inválido.");
+    }
+
+    animes = data.catalogo;
+    renderAnimes();
+
+    if (animes.length) {
+      document.getElementById("featuredTitle").textContent =
+        getAnimeName(animes[0]);
+
+      document.getElementById("featuredDescription").textContent =
+        getAnimeDescription(animes[0]) || "Conheça este anime.";
+
+      document.getElementById("featuredButton").onclick = () =>
+        openAnime(animes[0]);
+    }
+
+  } catch (error) {
+    console.error(error);
+    catalogMessage.textContent =
+      "Não foi possível carregar o catálogo. Verifique o arquivo catalogo.json.";
+  }
+}
+
+searchInput.addEventListener("input", renderAnimes);
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.category;
+
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderAnimes();
   });
+});
 
-renderAnimes();
+seasonSelect.addEventListener("change", updateEpisodes);
+episodeSelect.addEventListener("change", playEpisode);
+languageSelect.addEventListener("change", () => {
+  stopPlayer("Selecione o episódio para verificar a disponibilidade.");
+});
 
+document.getElementById("closeModal").addEventListener("click", closeAnime);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeAnime();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && modal.style.display === "block") {
+    closeAnime();
+  }
+});
+
+loadCatalog();
 </script>
 
 </body>
